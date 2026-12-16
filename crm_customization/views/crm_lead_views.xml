@@ -32,8 +32,8 @@
 
                     <group>
                         <field name="customer_need"/>
-
-                        <field name="not_qualified_reason"
+                        
+                        <field name="not_qualification_reason"
                                invisible="qualification_status != 'not_qualified'"/>
                     </group>
 
