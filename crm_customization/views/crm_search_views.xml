@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="crm_lead_search_qualification" model="ir.ui.view">
+
+        <field name="name">crm.lead.search.qualification</field>
+        <field name="model">crm.lead</field>
+
+        <field name="inherit_id"
+               ref="crm.view_crm_case_opportunities_filter"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//search" position="inside">
+
+                <field name="qualification_status"/>
+                <field name="next_followup_date"/>
+
+                <filter name="filter_qualified"
+                        string="Qualified"
+                        domain="[('qualification_status', '=', 'qualified')]"/>
+
+                <filter name="filter_not_qualified"
+                        string="Not Qualified"
+                        domain="[('qualification_status', '=', 'not_qualified')]"/>
+
+                <filter name="filter_overdue"
+                        string="Overdue Follow-up"
+                        domain="[('is_followup_overdue', '=', True)]"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

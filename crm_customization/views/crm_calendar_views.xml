@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="crm_lead_followup_calendar" model="ir.ui.view">
+
+        <field name="name">crm.lead.followup.calendar</field>
+        <field name="model">crm.lead</field>
+
+        <field name="arch" type="xml">
+
+            <calendar string="Follow-up Calendar"
+                      date_start="next_followup_date"
+                      mode="month"
+                      color="user_id">
+
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="qualification_status"/>
+
+            </calendar>
+
+        </field>
+    </record>
+
+
+    <!-- Calendar Action -->
+    <record id="action_crm_followup_calendar"
+            model="ir.actions.act_window">
+
+        <field name="name">Follow-up Calendar</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="view_id"
+               ref="crm_lead_followup_calendar"/>
+
+    </record>
+
+
+    <!-- Calendar Menu -->
+    <menuitem id="menu_crm_followup_calendar"
+              name="Follow-up Calendar"
+              parent="crm.crm_menu_root"
+              action="action_crm_followup_calendar"
+              sequence="50"/>
+
+</odoo>
