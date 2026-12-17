@@ -36,3 +36,13 @@ class SchoolStudent(models.Model):
         max_width=512,
         max_height=512,
     )
+
+    class_id = fields.Many2one(
+        'school.class',
+        string="Class"
+    )
+
+    section_id = fields.Many2one(
+        'school.section',
+        string="Section"
+    )

@@ -1,10 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
 
-    <menuitem
-        id="menu_school_root"
-        name="School Management"
-        sequence="10"
-    />
+    <!-- MAIN MENU -->
+    <menuitem id="menu_school_root"
+              name="School Management"
+              sequence="10"/>
+
+    <!-- OPERATIONS -->
+    <menuitem id="menu_school_operations"
+              name="Operations"
+              parent="menu_school_root"
+              sequence="1"/>
+
+    <!-- STUDENTS -->
+    <menuitem id="menu_school_student"
+              name="Students"
+              parent="menu_school_operations"
+              action="school_student_action"
+              sequence="1"/>
+
+    <!-- CLASSES -->
+    <menuitem id="menu_school_class"
+              name="Classes"
+              parent="menu_school_operations"
+              action="school_class_action"
+              sequence="2"/>
+
+    <!-- SECTIONS -->
+    <menuitem id="menu_school_section"
+              name="Sections"
+              parent="menu_school_operations"
+              action="school_section_action"
+              sequence="3"/>
+
+    <!-- TEACHERS -->
+    <menuitem id="menu_school_teacher"
+              name="Teachers"
+              parent="menu_school_operations"
+              action="school_teacher_action"
+              sequence="4"/>
+
+    <!-- SUBJECTS -->
+    <menuitem id="menu_school_subject"
+              name="Subjects"
+              parent="menu_school_operations"
+              action="school_subject_action"
+              sequence="5"/>
 
 </odoo>

@@ -1,2 +1,7 @@
 id,name,model_id,group_id/id,operation,domain
-access_school_details,school data,school.student,base.group_user,crud,
+access_school_student,school data,school.student,base.group_user,crud,
+access_school_class,school data,school.class,base.group_user,crud,
+access_school_section,school data,school.section,base.group_user,crud,
+access_school_subject,school data,school.subject,base.group_user,crud,
+access_school_teacher,school data,school.teacher,base.group_user,crud,
+
